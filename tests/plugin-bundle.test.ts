@@ -91,12 +91,12 @@ describe('OpenAI and Claude plugin bundles', () => {
     });
   });
 
-  it('bundles the approved Vugola product mark for the directory icon', () => {
+  it('uses the Vugola penguin favicon in both the directory plugin and shared assets', () => {
     const logo = readFileSync(resolve(root, 'assets/logo.png'));
 
-    expect(logo.byteLength).toBe(61_597);
+    expect(readFileSync(resolve(root, 'plugins/vugola/.claude-plugin/icon.png')).equals(logo)).toBe(true);
     expect(createHash('sha256').update(logo).digest('hex')).toBe(
-      '6a690184e6756281f6281a843e7448a1942ca14289fd5ceddc950420bf4b8e2f',
+      'ec2b3c891555fa106b700e06bcb39a96cd0db8facb957e6313401dbd1a63b18d',
     );
   });
 
