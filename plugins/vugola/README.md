@@ -1,12 +1,8 @@
 # Vugola for Claude
 
-Vugola is an AI video editing agent. This plugin connects Claude to the user's Vugola account so Claude can:
+Vugola helps creators turn unpolished footage and long videos into social-ready content in Claude. Cut out dead space, add captions, clip longer videos, download finished clips, schedule social posts, or automate clipping from your channels.
 
-- turn long videos into short captioned clips,
-- add burned-in captions to a video,
-- check job progress and get download links for finished clips,
-- schedule approved posts to connected social accounts,
-- set up YouTube channel automations that clip and schedule new uploads.
+Cutting out dead space with AI Edit requires a workspace with Claude editing enabled.
 
 ## Connect
 
@@ -18,7 +14,7 @@ A Vugola account is required. Clipping and captioning need an eligible plan and 
 
 - Integration guide: https://www.vugolaai.com/mcp
 - Privacy policy: https://www.vugolaai.com/privacy-policy
-- Terms: https://www.vugolaai.com/terms
+- Terms: https://www.vugolaai.com/terms-of-service
 - Support: support@vugolaai.com
 
 ## License
