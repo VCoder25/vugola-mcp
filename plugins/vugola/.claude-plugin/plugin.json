@@ -12,6 +12,9 @@
   "repository": "https://github.com/VCoder25/vugola-mcp",
   "license": "MIT",
   "privacyPolicyUrl": "https://www.vugolaai.com/privacy-policy",
+  "termsOfServiceUrl": "https://www.vugolaai.com/terms",
+  "supportUrl": "https://www.vugolaai.com/contact",
+  "documentationUrl": "https://www.vugolaai.com/mcp",
   "keywords": [
     "vugola",
     "video",
