@@ -1,0 +1,26 @@
+{
+  "name": "vugola",
+  "displayName": "Vugola",
+  "version": "1.4.1",
+  "description": "Turn long videos into short clips, add burned-in captions, download finished media, schedule social posts, and manage YouTube channel automations with Vugola.",
+  "author": {
+    "name": "Vugola LLC",
+    "email": "support@vugolaai.com",
+    "url": "https://www.vugolaai.com"
+  },
+  "homepage": "https://www.vugolaai.com/mcp",
+  "repository": "https://github.com/VCoder25/vugola-mcp",
+  "license": "MIT",
+  "privacyPolicyUrl": "https://www.vugolaai.com/privacy-policy",
+  "termsOfServiceUrl": "https://www.vugolaai.com/terms",
+  "supportUrl": "https://www.vugolaai.com/contact",
+  "documentationUrl": "https://www.vugolaai.com/mcp",
+  "keywords": [
+    "vugola",
+    "video",
+    "clipping",
+    "captions",
+    "shorts",
+    "social-media"
+  ]
+}
