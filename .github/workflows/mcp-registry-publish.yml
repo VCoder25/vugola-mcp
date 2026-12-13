@@ -1,0 +1,278 @@
+name: Publish MCP to Official Registry
+
+on:
+  workflow_dispatch:
+    inputs:
+      reviewed_sha:
+        description: Exact reviewed main commit (40-character SHA)
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mcp-registry-publish
+  cancel-in-progress: false
+
+env:
+  REVIEWED_SHA: ${{ inputs.reviewed_sha }}
+  MCP_PUBLISHER_VERSION: v1.8.27
+  MCP_PUBLISHER_ARCHIVE_SHA256: a3cf5c66cc4c3fedaff7734482a6b3d043c8a420c5fa2726768e5c6d71fdd48b
+  MCP_PUBLISHER_BUNDLE_SHA256: cde0bad7e928a4864da2089e37625f0f1a9628d84fb06facb6e6f0b0bf8ac58c
+
+jobs:
+  preflight:
+    if: github.repository == 'VCoder25/vugola-mcp' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    outputs:
+      already_published: ${{ steps.check.outputs.already_published }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+
+      - name: Require the exact reviewed main revision
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$REVIEWED_SHA" =~ ^[0-9a-f]{40}$ ]]
+          test "$GITHUB_SHA" = "$REVIEWED_SHA"
+          test "$(git rev-parse HEAD)" = "$REVIEWED_SHA"
+          test "$(git ls-remote https://github.com/VCoder25/vugola-mcp.git refs/heads/main | cut -f1)" = "$REVIEWED_SHA"
+
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+
+      - name: Verify server.json invariants, npm prerequisite, and exact Registry state
+        id: check
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import { appendFileSync, readFileSync } from 'node:fs';
+
+          const pkg = JSON.parse(readFileSync('package.json', 'utf8'));
+          const manifest = JSON.parse(readFileSync('server.json', 'utf8'));
+          assert.equal(manifest.name, 'io.github.VCoder25/vugola-mcp');
+          assert.equal(pkg.mcpName, manifest.name);
+          assert.equal(manifest.version, pkg.version);
+          assert.equal(manifest.websiteUrl, 'https://www.vugola.com/mcp');
+          assert.equal(manifest.repository?.url, 'https://github.com/VCoder25/vugola-mcp');
+          assert.equal(manifest.icons?.[0]?.src, 'https://www.vugola.com/favicon.png');
+          assert.equal(manifest.packages?.length, 1);
+          assert.equal(manifest.packages[0].registryType, 'npm');
+          assert.equal(manifest.packages[0].identifier, 'vugola-mcp');
+          assert.equal(manifest.packages[0].version, pkg.version);
+          assert.equal(manifest.remotes?.length, 1);
+          assert.equal(manifest.remotes[0].url, 'https://www.vugolaai.com/api/mcp');
+
+          const npmTagsRes = await fetch('https://registry.npmjs.org/-/package/vugola-mcp/dist-tags');
+          assert.equal(npmTagsRes.status, 200, 'npm dist-tags lookup failed');
+          const npmTags = await npmTagsRes.json();
+          assert.equal(
+            npmTags.latest,
+            pkg.version,
+            `npm latest must be ${pkg.version} before publishing MCP Registry (got ${npmTags.latest})`,
+          );
+
+          const iconRes = await fetch(manifest.icons[0].src, { redirect: 'manual' });
+          assert.equal(iconRes.status, 200, `Icon must return HTTP 200 without redirect (got ${iconRes.status})`);
+          assert.match(iconRes.headers.get('content-type') || '', /^image\/png\b/i);
+
+          const exactUrl =
+            `https://registry.modelcontextprotocol.io/v0.1/servers/${encodeURIComponent(manifest.name)}` +
+            `/versions/${encodeURIComponent(manifest.version)}`;
+          const regRes = await fetch(exactUrl);
+          assert.ok(
+            regRes.status === 404 || regRes.status === 200,
+            `Unexpected exact Registry status ${regRes.status}`,
+          );
+          const alreadyPublished = regRes.status === 200;
+          appendFileSync(process.env.GITHUB_OUTPUT, `already_published=${alreadyPublished}\n`);
+          console.log(`Verified npm latest=${npmTags.latest}, icon HTTP 200 PNG, already_published=${alreadyPublished}`);
+          JS
+
+      - name: Install cosign
+        uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
+
+      - name: Download, verify, and run mcp-publisher validate
+        shell: bash
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/mcp-publisher-bin"
+          mkdir -p "$work"
+          base="https://github.com/modelcontextprotocol/registry/releases/download/${MCP_PUBLISHER_VERSION}"
+          archive="${work}/mcp-publisher_linux_amd64.tar.gz"
+          bundle="${archive}.sigstore.json"
+
+          curl --fail --location --silent --show-error --proto '=https' --tlsv1.2 --max-time 60 --retry 3 --retry-delay 5 --retry-all-errors \
+            --output "$archive" "${base}/mcp-publisher_linux_amd64.tar.gz"
+          curl --fail --location --silent --show-error --proto '=https' --tlsv1.2 --max-time 60 --retry 3 --retry-delay 5 --retry-all-errors \
+            --output "$bundle" "${base}/mcp-publisher_linux_amd64.tar.gz.sigstore.json"
+
+          printf '%s  %s\n%s  %s\n' \
+            "$MCP_PUBLISHER_ARCHIVE_SHA256" "$archive" \
+            "$MCP_PUBLISHER_BUNDLE_SHA256" "$bundle" | sha256sum -c -
+
+          cosign verify-blob \
+            --certificate-identity "https://github.com/modelcontextprotocol/registry/.github/workflows/release.yml@refs/tags/${MCP_PUBLISHER_VERSION}" \
+            --certificate-oidc-issuer "https://token.actions.githubusercontent.com" \
+            --bundle "$bundle" \
+            "$archive"
+
+          tar -xzf "$archive" -C "$work" mcp-publisher
+          chmod +x "${work}/mcp-publisher"
+          "${work}/mcp-publisher" --version
+          "${work}/mcp-publisher" validate server.json
+
+  publish:
+    needs: preflight
+    if: github.repository == 'VCoder25/vugola-mcp' && github.ref == 'refs/heads/main' && needs.preflight.outputs.already_published != 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+
+      - name: Install cosign
+        uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
+
+      - name: Download and verify pinned mcp-publisher binary
+        shell: bash
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/mcp-publisher-bin"
+          mkdir -p "$work"
+          base="https://github.com/modelcontextprotocol/registry/releases/download/${MCP_PUBLISHER_VERSION}"
+          archive="${work}/mcp-publisher_linux_amd64.tar.gz"
+          bundle="${archive}.sigstore.json"
+
+          curl --fail --location --silent --show-error --proto '=https' --tlsv1.2 --max-time 60 --retry 3 --retry-delay 5 --retry-all-errors \
+            --output "$archive" "${base}/mcp-publisher_linux_amd64.tar.gz"
+          curl --fail --location --silent --show-error --proto '=https' --tlsv1.2 --max-time 60 --retry 3 --retry-delay 5 --retry-all-errors \
+            --output "$bundle" "${base}/mcp-publisher_linux_amd64.tar.gz.sigstore.json"
+
+          printf '%s  %s\n%s  %s\n' \
+            "$MCP_PUBLISHER_ARCHIVE_SHA256" "$archive" \
+            "$MCP_PUBLISHER_BUNDLE_SHA256" "$bundle" | sha256sum -c -
+
+          cosign verify-blob \
+            --certificate-identity "https://github.com/modelcontextprotocol/registry/.github/workflows/release.yml@refs/tags/${MCP_PUBLISHER_VERSION}" \
+            --certificate-oidc-issuer "https://token.actions.githubusercontent.com" \
+            --bundle "$bundle" \
+            "$archive"
+
+          tar -xzf "$archive" -C "$work" mcp-publisher
+          chmod +x "${work}/mcp-publisher"
+
+      - name: Re-verify main HEAD and publish via GitHub OIDC
+        shell: bash
+        run: |
+          set -euo pipefail
+          cleanup() {
+            "$RUNNER_TEMP/mcp-publisher-bin/mcp-publisher" logout >/dev/null 2>&1 || true
+            rm -rf "$HOME/.config/mcp-publisher"
+          }
+          trap cleanup EXIT
+
+          [[ "$REVIEWED_SHA" =~ ^[0-9a-f]{40}$ ]]
+          test "$GITHUB_SHA" = "$REVIEWED_SHA"
+          test "$(git rev-parse HEAD)" = "$REVIEWED_SHA"
+          test "$(git ls-remote https://github.com/VCoder25/vugola-mcp.git refs/heads/main | cut -f1)" = "$REVIEWED_SHA"
+
+          "$RUNNER_TEMP/mcp-publisher-bin/mcp-publisher" login github-oidc
+          "$RUNNER_TEMP/mcp-publisher-bin/mcp-publisher" publish --skip-existing server.json
+
+  verify:
+    needs: [preflight, publish]
+    if: >-
+      always() &&
+      github.repository == 'VCoder25/vugola-mcp' &&
+      github.ref == 'refs/heads/main' &&
+      needs.preflight.result == 'success' &&
+      (needs.publish.result == 'success' || needs.publish.result == 'skipped')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+
+      - name: Read back exact published version from Official MCP Registry
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import { readFileSync } from 'node:fs';
+
+          const manifest = JSON.parse(readFileSync('server.json', 'utf8'));
+          const exactUrl =
+            `https://registry.modelcontextprotocol.io/v0.1/servers/${encodeURIComponent(manifest.name)}` +
+            `/versions/${encodeURIComponent(manifest.version)}`;
+
+          let matched = null;
+          let lastError = 'no response';
+          for (let attempt = 1; attempt <= 10; attempt += 1) {
+            try {
+              const res = await fetch(exactUrl);
+              if (res.status === 200) {
+                const entry = await res.json();
+                const meta = entry?._meta?.['io.modelcontextprotocol.registry/official'];
+                if (entry?.server && meta?.status === 'active' && meta?.isLatest === true) {
+                  matched = { server: entry.server, meta };
+                  break;
+                }
+                lastError = `unexpected state: status=${meta?.status}, isLatest=${meta?.isLatest}`;
+              } else {
+                lastError = `HTTP ${res.status}`;
+              }
+            } catch (error) {
+              lastError = error instanceof Error ? error.message : String(error);
+            }
+            if (attempt < 10) await new Promise((resolve) => setTimeout(resolve, 3000));
+          }
+
+          assert.ok(matched, `Version ${manifest.version} was not read back as active/isLatest (${lastError})`);
+          const { server, meta } = matched;
+          assert.equal(server.name, manifest.name);
+          assert.equal(server.version, manifest.version);
+          assert.equal(server.title, manifest.title);
+          assert.equal(server.description, manifest.description);
+          assert.equal(server.websiteUrl, manifest.websiteUrl);
+          assert.deepEqual(server.icons, manifest.icons);
+          assert.deepEqual(server.packages, manifest.packages);
+          assert.deepEqual(server.remotes, manifest.remotes);
+
+          console.log(JSON.stringify({
+            name: server.name,
+            version: server.version,
+            status: meta.status,
+            isLatest: meta.isLatest,
+            publishedAt: meta.publishedAt,
+            websiteUrl: server.websiteUrl,
+            icon: server.icons?.[0]?.src,
+            npmVersion: server.packages?.[0]?.version,
+          }, null, 2));
+          JS
