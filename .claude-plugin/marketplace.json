@@ -3,7 +3,7 @@
   "owner": {
     "name": "Vugola LLC",
     "email": "support@vugolaai.com",
-    "url": "https://www.vugolaai.com"
+    "url": "https://www.vugola.com"
   },
   "description": "Official Claude plugins from Vugola.",
   "plugins": [
@@ -16,9 +16,9 @@
       "author": {
         "name": "Vugola LLC",
         "email": "support@vugolaai.com",
-        "url": "https://www.vugolaai.com"
+        "url": "https://www.vugola.com"
       },
-      "homepage": "https://www.vugolaai.com/mcp",
+      "homepage": "https://www.vugola.com/mcp",
       "repository": "https://github.com/VCoder25/vugola-mcp",
       "license": "MIT",
       "category": "Marketing",

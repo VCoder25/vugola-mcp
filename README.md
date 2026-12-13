@@ -1,6 +1,6 @@
 # Vugola MCP
 
-Official [Vugola](https://www.vugolaai.com) connector and plugin package for ChatGPT, Codex, Cursor, Grok Bot, Claude, and any MCP client.
+Official [Vugola](https://www.vugola.com) connector and plugin package for ChatGPT, Codex, Cursor, Grok Bot, Claude, and any MCP client.
 
 This repo contains the OpenAI plugin package, Cursor Marketplace package, and hosted MCP definition. Every surface points at the same **live hosted MCP** every Vugola customer can use:
 
@@ -10,7 +10,7 @@ Sign in with your Vugola account. No API key for Cursor / Grok Bot / Claude / Ch
 
 MCP access is included with every active paid Vugola plan. Clipping uses your Vugola credits.
 
-Guide: [vugolaai.com/mcp](https://www.vugolaai.com/mcp)
+Guide: [vugola.com/mcp](https://www.vugola.com/mcp)
 
 ---
 
@@ -109,7 +109,7 @@ These tools run on the signed-in user's workspace. They are not an admin view.
 
 ## Local npm server (optional)
 
-For Claude Desktop / Claude Code on your machine, you can still run the stdio server with an API key from [your dashboard](https://www.vugolaai.com/dashboard/api-key):
+For Claude Desktop / Claude Code on your machine, you can still run the stdio server with an API key from [your dashboard](https://www.vugola.com/dashboard/api-key):
 
 ```bash
 npx vugola-mcp@1.4.0 install
@@ -137,10 +137,9 @@ Grok Bot cannot run this local server. Use the hosted URL above.
 
 ## Links
 
-- Product: https://www.vugolaai.com
-- MCP guide: https://www.vugolaai.com/mcp
-- Pricing: https://www.vugolaai.com/pricing
-- Samples: https://www.vugolaai.com/samples
+- Product: https://www.vugola.com
+- MCP guide: https://www.vugola.com/mcp
+- Pricing: https://www.vugola.com/pricing
 
 ---
 

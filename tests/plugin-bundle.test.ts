@@ -16,10 +16,10 @@ describe('OpenAI and Claude plugin bundles', () => {
     expect(manifest.interface.shortDescription.length).toBeLessThanOrEqual(30);
     expect(manifest.interface.defaultPrompt.length).toBeGreaterThan(0);
     expect(manifest.interface.defaultPrompt.length).toBeLessThanOrEqual(3);
-    expect(manifest.interface.websiteURL).toBe('https://www.vugolaai.com/mcp');
-    expect(manifest.interface.supportURL).toBe('https://www.vugolaai.com/contact');
-    expect(manifest.interface.privacyPolicyURL).toBe('https://www.vugolaai.com/privacy-policy');
-    expect(manifest.interface.termsOfServiceURL).toBe('https://www.vugolaai.com/terms-of-service');
+    expect(manifest.interface.websiteURL).toBe('https://www.vugola.com/mcp');
+    expect(manifest.interface.supportURL).toBe('https://www.vugola.com/contact');
+    expect(manifest.interface.privacyPolicyURL).toBe('https://www.vugola.com/privacy-policy');
+    expect(manifest.interface.termsOfServiceURL).toBe('https://www.vugola.com/terms-of-service');
     expect(existsSync(resolve(root, manifest.interface.composerIcon))).toBe(true);
     expect(existsSync(resolve(root, manifest.interface.logo))).toBe(true);
     expect(manifest.interface.screenshots).toEqual([]);
@@ -53,7 +53,7 @@ describe('OpenAI and Claude plugin bundles', () => {
       version: '1.4.0',
       skills: './skills/',
       mcpServers: './claude.mcp.json',
-      homepage: 'https://www.vugolaai.com/mcp',
+      homepage: 'https://www.vugola.com/mcp',
       repository: 'https://github.com/VCoder25/vugola-mcp',
     });
 
@@ -76,6 +76,7 @@ describe('OpenAI and Claude plugin bundles', () => {
       owner: {
         name: 'Vugola LLC',
         email: 'support@vugolaai.com',
+        url: 'https://www.vugola.com',
       },
       plugins: [
         {
@@ -84,10 +85,45 @@ describe('OpenAI and Claude plugin bundles', () => {
           source: './',
           version: manifest.version,
           description: manifest.description,
+          author: {
+            email: 'support@vugolaai.com',
+            url: 'https://www.vugola.com',
+          },
+          homepage: 'https://www.vugola.com/mcp',
           category: 'Marketing',
           strict: true,
         },
       ],
+    });
+  });
+
+  it('keeps directory and cursor manifests on www.vugola.com while preserving the hosted MCP endpoint', () => {
+    const directoryPlugin = readJson('plugins/vugola/.claude-plugin/plugin.json');
+    expect(directoryPlugin).toMatchObject({
+      author: { email: 'support@vugolaai.com', url: 'https://www.vugola.com' },
+      homepage: 'https://www.vugola.com/mcp',
+      privacyPolicyUrl: 'https://www.vugola.com/privacy-policy',
+      termsOfServiceUrl: 'https://www.vugola.com/terms-of-service',
+      supportUrl: 'https://www.vugola.com/contact',
+      documentationUrl: 'https://www.vugola.com/mcp',
+    });
+    expect(readJson('plugins/vugola/.mcp.json')).toEqual({
+      mcpServers: {
+        vugola: { type: 'http', url: 'https://www.vugolaai.com/api/mcp' },
+      },
+    });
+    expect(readJson('.cursor-plugin/plugin.json')).toMatchObject({
+      author: { email: 'vadim@vugolaai.com' },
+      homepage: 'https://www.vugola.com/mcp',
+    });
+    expect(readJson('plugin.json')).toMatchObject({
+      author: { email: 'vadim@vugolaai.com', url: 'https://www.vugola.com' },
+      homepage: 'https://www.vugola.com/mcp',
+    });
+    expect(readJson('mcp.json')).toMatchObject({
+      mcpServers: {
+        vugola: { url: 'https://www.vugolaai.com/api/mcp' },
+      },
     });
   });
 

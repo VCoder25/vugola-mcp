@@ -15,9 +15,9 @@ Any paid plan works for clipping, captions, and scheduled posts, including the $
 
 Channel automations require a Creator or Agency workspace owner.
 
-If a tool says they need a plan or trial, send them to https://www.vugolaai.com/dashboard/subscription.
+If a tool says they need a plan or trial, send them to https://www.vugola.com/dashboard/subscription.
 
-If a tool says they are out of credits, send them to https://www.vugolaai.com/pricing.
+If a tool says they are out of credits, send them to https://www.vugola.com/pricing.
 
 ## Tools
 
@@ -50,8 +50,6 @@ Channel automations:
 ## Caption styles
 
 `none` (clip only), `highlighted`, `scale`, `minimalist`, `box`, `staticbox`, `glow`, `hormozi`.
-
-Previews: https://www.vugolaai.com/samples
 
 ## Rules
 

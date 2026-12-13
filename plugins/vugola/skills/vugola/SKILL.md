@@ -13,9 +13,9 @@ The connector uses OAuth. The user signs in at Vugola and clicks Allow. No API k
 
 Connecting is free. Clipping and captioning need an eligible Vugola plan and spend that user's credits. Channel automations need a workspace owner on an eligible plan. Each tool's description states its current requirements.
 
-If a tool says the user needs a plan, send them to https://www.vugolaai.com/dashboard/subscription.
+If a tool says the user needs a plan, send them to https://www.vugola.com/dashboard/subscription.
 
-If a tool says they are out of credits, send them to https://www.vugolaai.com/pricing.
+If a tool says they are out of credits, send them to https://www.vugola.com/pricing.
 
 ## What the tools do
 

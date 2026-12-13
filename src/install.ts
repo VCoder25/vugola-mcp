@@ -134,7 +134,7 @@ export async function runInstall(argv: string[]): Promise<void> {
   }
   if (!isValidApiKey(apiKey)) {
     throw new Error(
-      `That doesn't look like a Vugola API key (expected vug_sk_...). Get one at https://www.vugolaai.com/dashboard/api-key`
+      `That doesn't look like a Vugola API key (expected vug_sk_...). Get one at https://www.vugola.com/dashboard/api-key`
     );
   }
 

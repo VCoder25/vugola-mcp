@@ -1,7 +1,7 @@
 import { CAPTION_STYLE_OPTIONS } from "./caption-styles.js";
 
-const DASHBOARD = "https://www.vugolaai.com/dashboard/api-key";
-const PRICING = "https://www.vugolaai.com/pricing";
+const DASHBOARD = "https://www.vugola.com/dashboard/api-key";
+const PRICING = "https://www.vugola.com/pricing";
 
 const KNOWN_400_CODES: Record<string, string> = {
   video_too_short: "Videos must be at least 2 minutes long.",

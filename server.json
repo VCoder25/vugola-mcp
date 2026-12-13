@@ -7,13 +7,13 @@
     "url": "https://github.com/VCoder25/vugola-mcp",
     "source": "github"
   },
-  "version": "1.4.1",
-  "websiteUrl": "https://www.vugolaai.com/mcp",
+  "version": "1.4.2",
+  "websiteUrl": "https://www.vugola.com/mcp",
   "icons": [
     {
-      "src": "https://www.vugolaai.com/integrations/vugola-mark.png",
+      "src": "https://www.vugola.com/favicon.png",
       "mimeType": "image/png",
-      "sizes": ["1024x1024"]
+      "sizes": ["512x512"]
     }
   ],
   "packages": [
@@ -27,7 +27,7 @@
       "environmentVariables": [
         {
           "name": "VUGOLA_API_KEY",
-          "description": "Your Vugola API key (prefix vug_sk_). Get one at https://www.vugolaai.com/dashboard/api-key. Requires an active paid Vugola plan.",
+          "description": "Your Vugola API key (prefix vug_sk_). Get one at https://www.vugola.com/dashboard/api-key. Requires an active paid Vugola plan.",
           "isRequired": true,
           "isSecret": true,
           "format": "string"
