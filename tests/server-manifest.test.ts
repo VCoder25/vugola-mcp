@@ -9,7 +9,7 @@ const readme = readFileSync(resolve(root, 'README.md'), 'utf8');
 describe('official MCP Registry manifest', () => {
   it('keeps the hosted OAuth server as the no-key connection', () => {
     expect(manifest.title).toBe('Vugola');
-    expect(manifest.websiteUrl).toBe('https://www.vugolaai.com/mcp');
+    expect(manifest.websiteUrl).toBe('https://www.vugola.com/mcp');
     expect(manifest.remotes).toEqual([
       {
         type: 'streamable-http',
@@ -21,9 +21,9 @@ describe('official MCP Registry manifest', () => {
   it('publishes directory branding from the Vugola domain', () => {
     expect(manifest.icons).toEqual([
       {
-        src: 'https://www.vugolaai.com/integrations/vugola-mark.png',
+        src: 'https://www.vugola.com/favicon.png',
         mimeType: 'image/png',
-        sizes: ['1024x1024'],
+        sizes: ['512x512'],
       },
     ]);
   });

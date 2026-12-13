@@ -4,19 +4,19 @@ import { translateHttpError, translateNetworkError } from "../src/errors.js";
 describe("translateHttpError", () => {
   it("401 → rejected-key message", () => {
     expect(translateHttpError(401, {})).toMatch(/API key was rejected/i);
-    expect(translateHttpError(401, {})).toMatch(/dashboard\/api-key/);
+    expect(translateHttpError(401, {})).toContain("https://www.vugola.com/dashboard/api-key");
   });
 
   it("402 → out-of-credits message mentioning concurrent use", () => {
     const m = translateHttpError(402, {});
     expect(m).toMatch(/out of credits/i);
     expect(m).toMatch(/another session/i);
-    expect(m).toMatch(/pricing/);
+    expect(m).toContain("https://www.vugola.com/pricing");
   });
 
   it("403 → plan-entitlement message", () => {
     expect(translateHttpError(403, {})).toMatch(/plan/i);
-    expect(translateHttpError(403, {})).toMatch(/pricing/);
+    expect(translateHttpError(403, {})).toContain("https://www.vugola.com/pricing");
   });
 
   it("404 → job-or-post-not-found message", () => {

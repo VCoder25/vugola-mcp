@@ -52,7 +52,7 @@ export function createDownloadClipTool(deps: ToolDeps) {
           content: [
             {
               type: "text" as const,
-              text: "Set VUGOLA_API_KEY in your MCP config. Get one at https://www.vugolaai.com/dashboard/api-key",
+              text: "Set VUGOLA_API_KEY in your MCP config. Get one at https://www.vugola.com/dashboard/api-key",
             },
           ],
         };

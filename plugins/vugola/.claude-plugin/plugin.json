@@ -6,15 +6,15 @@
   "author": {
     "name": "Vugola LLC",
     "email": "support@vugolaai.com",
-    "url": "https://www.vugolaai.com"
+    "url": "https://www.vugola.com"
   },
-  "homepage": "https://www.vugolaai.com/mcp",
+  "homepage": "https://www.vugola.com/mcp",
   "repository": "https://github.com/VCoder25/vugola-mcp",
   "license": "MIT",
-  "privacyPolicyUrl": "https://www.vugolaai.com/privacy-policy",
-  "termsOfServiceUrl": "https://www.vugolaai.com/terms-of-service",
-  "supportUrl": "https://www.vugolaai.com/contact",
-  "documentationUrl": "https://www.vugolaai.com/mcp",
+  "privacyPolicyUrl": "https://www.vugola.com/privacy-policy",
+  "termsOfServiceUrl": "https://www.vugola.com/terms-of-service",
+  "supportUrl": "https://www.vugola.com/contact",
+  "documentationUrl": "https://www.vugola.com/mcp",
   "keywords": [
     "vugola",
     "video",

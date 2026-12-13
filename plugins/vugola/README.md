@@ -12,9 +12,9 @@ A Vugola account is required. Clipping and captioning need an eligible plan and 
 
 ## Links
 
-- Integration guide: https://www.vugolaai.com/mcp
-- Privacy policy: https://www.vugolaai.com/privacy-policy
-- Terms: https://www.vugolaai.com/terms-of-service
+- Integration guide: https://www.vugola.com/mcp
+- Privacy policy: https://www.vugola.com/privacy-policy
+- Terms: https://www.vugola.com/terms-of-service
 - Support: support@vugolaai.com
 
 ## License
