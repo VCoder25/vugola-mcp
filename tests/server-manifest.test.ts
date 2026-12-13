@@ -33,7 +33,7 @@ describe('official MCP Registry manifest', () => {
     expect(manifest.packages[0]).toMatchObject({
       registryType: 'npm',
       identifier: 'vugola-mcp',
-      version: '1.3.1',
+      version: '1.4.2',
       transport: { type: 'stdio' },
     });
     expect(manifest.packages[0].environmentVariables).toEqual([

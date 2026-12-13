@@ -1,6 +1,6 @@
 {
   "name": "vugola-mcp",
-  "version": "1.4.0",
+  "version": "1.4.2",
   "mcpName": "io.github.VCoder25/vugola-mcp",
   "description": "Official Vugola MCP for clipping videos, burning captions, and scheduling posts from any MCP client.",
   "type": "module",

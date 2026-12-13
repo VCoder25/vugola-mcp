@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { setTimeout as delay } from 'node:timers/promises';
 
 const REGISTRY = 'https://registry.npmjs.org';
-const VERSION_URL = `${REGISTRY}/vugola-mcp/1.4.0`;
+const VERSION_URL = `${REGISTRY}/vugola-mcp/1.4.2`;
 const TAGS_URL = `${REGISTRY}/-/package/vugola-mcp/dist-tags`;
 
 // Only reads are retried. Callers keep publication and tag writes outside this module.
@@ -18,9 +18,10 @@ export async function fetchRegistry(url, { fetchFn = fetch, timeoutMs = 30000 } 
 
 export function assertReleaseTags(tags) {
   assert.ok(tags && typeof tags === 'object' && !Array.isArray(tags), 'Invalid registry tags');
-  assert.ok(Object.keys(tags).every(tag => ['latest', 'security-20261023', 'rollback-20261023'].includes(tag)), 'Unexpected registry tag');
-  assert.ok(['1.3.1', '1.4.0'].includes(tags.latest), 'Unexpected latest version');
-  assert.ok(!Object.hasOwn(tags, 'security-20261023') || tags['security-20261023'] === '1.4.0', 'Unexpected candidate tag');
+  assert.ok(Object.keys(tags).every(tag => ['latest', 'security-20261023', 'rollback-20261023', 'release-20261213'].includes(tag)), 'Unexpected registry tag');
+  assert.ok(['1.4.0', '1.4.2'].includes(tags.latest), 'Unexpected latest version');
+  assert.ok(!Object.hasOwn(tags, 'release-20261213') || tags['release-20261213'] === '1.4.2', 'Unexpected candidate tag');
+  assert.ok(!Object.hasOwn(tags, 'security-20261023') || tags['security-20261023'] === '1.4.0', 'Unexpected previous security tag');
   assert.ok(!Object.hasOwn(tags, 'rollback-20261023') || tags['rollback-20261023'] === '1.3.1', 'Unexpected rollback tag');
 }
 
@@ -46,7 +47,7 @@ export async function waitForReleaseVersion(expectedIntegrity, options) {
     assert.equal(response.status, 200, `Registry status ${response.status}`);
     const metadata = await response.json();
     assert.equal(metadata.name, 'vugola-mcp');
-    assert.equal(metadata.version, '1.4.0');
+    assert.equal(metadata.version, '1.4.2');
     assert.equal(metadata.dist.integrity, expectedIntegrity);
     return metadata;
   }, options);
@@ -63,7 +64,7 @@ export async function readReleaseTags(options) {
 export async function waitForReleaseTags(options) {
   return poll(async requestOptions => {
     const tags = await readReleaseTags(requestOptions);
-    return tags.latest === '1.4.0' && tags['security-20261023'] === '1.4.0' && tags['rollback-20261023'] === '1.3.1'
+    return tags.latest === '1.4.2' && tags['release-20261213'] === '1.4.2' && tags['security-20261023'] === '1.4.0' && tags['rollback-20261023'] === '1.3.1'
       ? tags : undefined;
   }, options);
 }

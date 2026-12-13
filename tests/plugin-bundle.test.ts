@@ -117,9 +117,11 @@ describe('OpenAI and Claude plugin bundles', () => {
       homepage: 'https://www.vugola.com/mcp',
     });
     expect(readJson('plugin.json')).toMatchObject({
+      version: '1.4.2',
       author: { email: 'vadim@vugolaai.com', url: 'https://www.vugola.com' },
       homepage: 'https://www.vugola.com/mcp',
     });
+    expect(readJson('plugin.json').description).not.toContain('vugolaai.com');
     expect(readJson('mcp.json')).toMatchObject({
       mcpServers: {
         vugola: { url: 'https://www.vugolaai.com/api/mcp' },

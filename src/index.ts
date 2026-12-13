@@ -74,7 +74,7 @@ async function main() {
   const server = new Server(
     {
       name: "vugola-mcp",
-      version: "1.4.0",
+      version: "1.4.2",
       title: "Vugola",
       icons: [
         {
