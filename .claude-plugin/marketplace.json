@@ -2,7 +2,7 @@
   "name": "vugola-plugins",
   "owner": {
     "name": "Vugola LLC",
-    "email": "support@vugolaai.com",
+    "email": "support@vugola.com",
     "url": "https://www.vugola.com"
   },
   "description": "Official Claude plugins from Vugola.",
@@ -15,7 +15,7 @@
       "version": "1.4.0",
       "author": {
         "name": "Vugola LLC",
-        "email": "support@vugolaai.com",
+        "email": "support@vugola.com",
         "url": "https://www.vugola.com"
       },
       "homepage": "https://www.vugola.com/mcp",

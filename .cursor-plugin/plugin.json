@@ -4,7 +4,7 @@
   "description": "Clip long videos, burn captions, and schedule posts from chat. Uses the live Vugola MCP.",
   "author": {
     "name": "Vugola LLC",
-    "email": "vadim@vugolaai.com"
+    "email": "vadim@vugola.com"
   },
   "homepage": "https://www.vugola.com/mcp",
   "repository": "https://github.com/VCoder25/vugola-mcp",
