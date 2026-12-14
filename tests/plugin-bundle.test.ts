@@ -75,7 +75,7 @@ describe('OpenAI and Claude plugin bundles', () => {
       name: 'vugola-plugins',
       owner: {
         name: 'Vugola LLC',
-        email: 'support@vugolaai.com',
+        email: 'support@vugola.com',
         url: 'https://www.vugola.com',
       },
       plugins: [
@@ -86,7 +86,7 @@ describe('OpenAI and Claude plugin bundles', () => {
           version: manifest.version,
           description: manifest.description,
           author: {
-            email: 'support@vugolaai.com',
+            email: 'support@vugola.com',
             url: 'https://www.vugola.com',
           },
           homepage: 'https://www.vugola.com/mcp',
@@ -100,7 +100,7 @@ describe('OpenAI and Claude plugin bundles', () => {
   it('keeps directory and cursor manifests on www.vugola.com while preserving the hosted MCP endpoint', () => {
     const directoryPlugin = readJson('plugins/vugola/.claude-plugin/plugin.json');
     expect(directoryPlugin).toMatchObject({
-      author: { email: 'support@vugolaai.com', url: 'https://www.vugola.com' },
+      author: { email: 'support@vugola.com', url: 'https://www.vugola.com' },
       homepage: 'https://www.vugola.com/mcp',
       privacyPolicyUrl: 'https://www.vugola.com/privacy-policy',
       termsOfServiceUrl: 'https://www.vugola.com/terms-of-service',
@@ -113,12 +113,12 @@ describe('OpenAI and Claude plugin bundles', () => {
       },
     });
     expect(readJson('.cursor-plugin/plugin.json')).toMatchObject({
-      author: { email: 'vadim@vugolaai.com' },
+      author: { email: 'vadim@vugola.com' },
       homepage: 'https://www.vugola.com/mcp',
     });
     expect(readJson('plugin.json')).toMatchObject({
       version: '1.4.2',
-      author: { email: 'vadim@vugolaai.com', url: 'https://www.vugola.com' },
+      author: { email: 'vadim@vugola.com', url: 'https://www.vugola.com' },
       homepage: 'https://www.vugola.com/mcp',
     });
     expect(readJson('plugin.json').description).not.toContain('vugolaai.com');
