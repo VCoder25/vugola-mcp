@@ -32,8 +32,8 @@ describe('OpenAI and Claude plugin bundles', () => {
 
     expect(server).toEqual({
       type: 'http',
-      url: 'https://www.vugolaai.com/api/mcp',
-      oauth_resource: 'https://www.vugolaai.com/api/mcp',
+      url: 'https://www.vugola.com/api/mcp',
+      oauth_resource: 'https://www.vugola.com/api/mcp',
     });
   });
 
@@ -61,7 +61,7 @@ describe('OpenAI and Claude plugin bundles', () => {
       mcpServers: {
         vugola: {
           type: 'http',
-          url: 'https://www.vugolaai.com/api/mcp',
+          url: 'https://www.vugola.com/api/mcp',
         },
       },
     });
@@ -109,7 +109,7 @@ describe('OpenAI and Claude plugin bundles', () => {
     });
     expect(readJson('plugins/vugola/.mcp.json')).toEqual({
       mcpServers: {
-        vugola: { type: 'http', url: 'https://www.vugolaai.com/api/mcp' },
+        vugola: { type: 'http', url: 'https://www.vugola.com/api/mcp' },
       },
     });
     expect(readJson('.cursor-plugin/plugin.json')).toMatchObject({
@@ -124,7 +124,7 @@ describe('OpenAI and Claude plugin bundles', () => {
     expect(readJson('plugin.json').description).not.toContain('vugolaai.com');
     expect(readJson('mcp.json')).toMatchObject({
       mcpServers: {
-        vugola: { url: 'https://www.vugolaai.com/api/mcp' },
+        vugola: { url: 'https://www.vugola.com/api/mcp' },
       },
     });
   });

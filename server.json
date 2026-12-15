@@ -38,7 +38,7 @@
   "remotes": [
     {
       "type": "streamable-http",
-      "url": "https://www.vugolaai.com/api/mcp"
+      "url": "https://www.vugola.com/api/mcp"
     }
   ]
 }

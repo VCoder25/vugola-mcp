@@ -1,7 +1,7 @@
 {
   "vugola": {
     "type": "http",
-    "url": "https://www.vugolaai.com/api/mcp",
-    "oauth_resource": "https://www.vugolaai.com/api/mcp"
+    "url": "https://www.vugola.com/api/mcp",
+    "oauth_resource": "https://www.vugola.com/api/mcp"
   }
 }

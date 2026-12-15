@@ -19,7 +19,7 @@ import { createDownloadClipTool } from "./tools/download-clip.js";
 import { createCaptionVideoTool } from "./tools/caption-video.js";
 import { runInstall } from "./install.js";
 
-const VUGOLA_BASE_URL = "https://www.vugolaai.com/api/v1";
+const VUGOLA_BASE_URL = "https://www.vugola.com/api/v1";
 
 const MISSING_KEY_MSG =
   "Set VUGOLA_API_KEY in your MCP config. Get one at https://www.vugola.com/dashboard/api-key";
