@@ -4,7 +4,7 @@ Official [Vugola](https://www.vugola.com) connector and plugin package for ChatG
 
 This repo contains the OpenAI plugin package, Cursor Marketplace package, and hosted MCP definition. Every surface points at the same **live hosted MCP** every Vugola customer can use:
 
-`https://www.vugolaai.com/api/mcp`
+`https://www.vugola.com/api/mcp`
 
 Sign in with your Vugola account. No API key for Cursor / Grok Bot / Claude / ChatGPT.
 
@@ -20,7 +20,7 @@ The public Vugola listing has been submitted through OpenAI's Plugins Directory 
 
 1. Turn on **Developer mode** under **Settings → Security and login**.
 2. Open **Plugins**, click **+**, and add an MCP server named **Vugola**.
-3. Enter `https://www.vugolaai.com/api/mcp`, then click **Scan Tools**.
+3. Enter `https://www.vugola.com/api/mcp`, then click **Scan Tools**.
 4. Sign in at Vugola, create the plugin, and test it in a new chat.
 
 The OpenAI package lives at `.codex-plugin/plugin.json` and uses `.mcp.json`. A platform-issued `.app.json` is added only after OpenAI registers the MCP connection; this repository never fabricates or publishes a placeholder app ID.
@@ -69,7 +69,7 @@ Manual remote URL if you are not using the plugin yet:
 {
   "mcpServers": {
     "vugola": {
-      "url": "https://www.vugolaai.com/api/mcp"
+      "url": "https://www.vugola.com/api/mcp"
     }
   }
 }

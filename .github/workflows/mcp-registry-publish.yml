@@ -72,7 +72,7 @@ jobs:
           assert.equal(manifest.packages[0].identifier, 'vugola-mcp');
           assert.equal(manifest.packages[0].version, pkg.version);
           assert.equal(manifest.remotes?.length, 1);
-          assert.equal(manifest.remotes[0].url, 'https://www.vugolaai.com/api/mcp');
+          assert.equal(manifest.remotes[0].url, 'https://www.vugola.com/api/mcp');
 
           const npmTagsRes = await fetch('https://registry.npmjs.org/-/package/vugola-mcp/dist-tags');
           assert.equal(npmTagsRes.status, 200, 'npm dist-tags lookup failed');

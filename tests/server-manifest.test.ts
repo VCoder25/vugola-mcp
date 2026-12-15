@@ -13,7 +13,7 @@ describe('official MCP Registry manifest', () => {
     expect(manifest.remotes).toEqual([
       {
         type: 'streamable-http',
-        url: 'https://www.vugolaai.com/api/mcp',
+        url: 'https://www.vugola.com/api/mcp',
       },
     ]);
   });

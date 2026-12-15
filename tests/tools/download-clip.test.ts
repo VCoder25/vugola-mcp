@@ -28,7 +28,7 @@ describe("download_clip", () => {
     const tool = createDownloadClipTool({
       apiKey: "vug_sk_test",
       rateLimiter: createRateLimiter({}),
-      baseUrl: "https://www.vugolaai.com/api/v1",
+      baseUrl: "https://www.vugola.com/api/v1",
       downloadDir: tmpDir,
       fetch: fakeOkFetch(bytes),
     });
@@ -47,7 +47,7 @@ describe("download_clip", () => {
     const tool = createDownloadClipTool({
       apiKey: "vug_sk_test",
       rateLimiter: createRateLimiter({}),
-      baseUrl: "https://www.vugolaai.com/api/v1",
+      baseUrl: "https://www.vugola.com/api/v1",
       downloadDir: tmpDir,
       fetch: async (url) => {
         capturedUrl = typeof url === "string" ? url : url.toString();
@@ -56,7 +56,7 @@ describe("download_clip", () => {
     });
     await tool.handler({ job_id: "abc123", clip_index: 3 });
     expect(capturedUrl).toBe(
-      "https://www.vugolaai.com/api/v1/clip/abc123/download/3"
+      "https://www.vugola.com/api/v1/clip/abc123/download/3"
     );
   });
 
@@ -65,7 +65,7 @@ describe("download_clip", () => {
     const tool = createDownloadClipTool({
       apiKey: "vug_sk_live_12345",
       rateLimiter: createRateLimiter({}),
-      baseUrl: "https://www.vugolaai.com/api/v1",
+      baseUrl: "https://www.vugola.com/api/v1",
       downloadDir: tmpDir,
       fetch: async (_url, init) => {
         authHeader = (init?.headers as Record<string, string>).Authorization;
@@ -80,7 +80,7 @@ describe("download_clip", () => {
     const tool = createDownloadClipTool({
       apiKey: "vug_sk_test",
       rateLimiter: createRateLimiter({}),
-      baseUrl: "https://www.vugolaai.com/api/v1",
+      baseUrl: "https://www.vugola.com/api/v1",
       downloadDir: tmpDir,
       fetch: async () => new Response("", { status: 404 }),
     });
@@ -92,7 +92,7 @@ describe("download_clip", () => {
     const tool = createDownloadClipTool({
       apiKey: "vug_sk_test",
       rateLimiter: createRateLimiter({}),
-      baseUrl: "https://www.vugolaai.com/api/v1",
+      baseUrl: "https://www.vugola.com/api/v1",
       downloadDir: tmpDir,
       maxBytes: 100,
       fetch: async () =>
@@ -109,7 +109,7 @@ describe("download_clip", () => {
     const tool = createDownloadClipTool({
       apiKey: "vug_sk_test",
       rateLimiter: createRateLimiter({}),
-      baseUrl: "https://www.vugolaai.com/api/v1",
+      baseUrl: "https://www.vugola.com/api/v1",
       downloadDir: tmpDir,
       fetch: fakeOkFetch(new Uint8Array([0x00])),
     });
@@ -130,7 +130,7 @@ describe("download_clip", () => {
       rateLimiter: createRateLimiter({
         download_clip: { max: 1, windowMs: 60_000 },
       }),
-      baseUrl: "https://www.vugolaai.com/api/v1",
+      baseUrl: "https://www.vugola.com/api/v1",
       downloadDir: tmpDir,
       fetch: fakeOkFetch(new Uint8Array([0x00])),
     });
@@ -143,7 +143,7 @@ describe("download_clip", () => {
     const tool = createDownloadClipTool({
       apiKey: "vug_sk_test",
       rateLimiter: createRateLimiter({}),
-      baseUrl: "https://www.vugolaai.com/api/v1",
+      baseUrl: "https://www.vugola.com/api/v1",
       downloadDir: tmpDir,
       fetch: async () => new Response("", { status: 500 }),
     });
