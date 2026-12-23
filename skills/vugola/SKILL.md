@@ -23,7 +23,7 @@ If a tool says they are out of credits, send them to https://www.vugola.com/pric
 
 Clips and captions:
 
-- `clip_video`: turn a public video URL into short clips. Default `aspect_ratio` to `9:16` and `caption_style` to `highlighted` when the user asks Vugola to choose.
+- `clip_video`: turn a public video URL into short clips. Default `aspect_ratio` to `9:16` and `caption_style` to `classic` when the user asks Vugola to choose.
 - `caption_video`: burn captions onto a video up to 20 minutes long without clipping it.
 - `get_clip_status`: check a clipping or caption job by `job_id`. Jobs often take 10 to 30 minutes.
 - `download_clip`: get fresh download links for finished clips.
@@ -49,7 +49,7 @@ Channel automations:
 
 ## Caption styles
 
-`none` (clip only), `highlighted`, `scale`, `minimalist`, `box`, `staticbox`, `glow`, `hormozi`.
+`none` (clip only), `highlighted`, `scale`, `minimalist`, `box`, `staticbox`, `glow`, `hormozi`, `vlog`, `classic`.
 
 ## Rules
 

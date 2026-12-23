@@ -7,6 +7,8 @@ export const CAPTION_STYLES = [
   "staticbox",
   "glow",
   "hormozi",
+  "vlog",
+  "classic",
 ] as const;
 
 export const CAPTION_STYLE_OPTIONS = CAPTION_STYLES.join(", ");

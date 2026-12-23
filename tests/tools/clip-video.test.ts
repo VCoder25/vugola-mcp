@@ -43,6 +43,14 @@ describe("clip_video", () => {
     expect(parsed.next_action_hint).toMatch(/get_clip_status/);
   });
 
+  it("suggests Classic when the user leaves the style open, and accepts every public style", () => {
+    const tool = createClipVideoTool({ client: fakeClient([]), rateLimiter: createRateLimiter({}) });
+    expect(tool.description).toContain("caption_style 'classic'");
+    for (const caption_style of ["none", "highlighted", "scale", "minimalist", "box", "staticbox", "glow", "hormozi", "vlog", "classic"]) {
+      expect(tool.inputSchema.safeParse({ video_url: "https://youtu.be/x", aspect_ratio: "9:16", caption_style }).success).toBe(true);
+    }
+  });
+
   it("accepts newer public caption styles", async () => {
     const client = fakeClient([
       {
