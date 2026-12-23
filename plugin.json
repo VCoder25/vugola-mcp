@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "vugola",
-  "version": "1.4.2",
+  "version": "1.4.3",
   "description": "Clip long videos, burn captions, and schedule posts from chat. Connects to the live Vugola MCP at vugola.com.",
   "author": {
     "name": "Vugola LLC",

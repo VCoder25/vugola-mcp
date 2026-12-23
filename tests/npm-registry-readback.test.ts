@@ -2,8 +2,8 @@ import { describe, expect, it, vi } from 'vitest';
 import { fetchRegistry, waitForReleaseTags, waitForReleaseVersion } from '../scripts/npm-registry-readback.mjs';
 
 const integrity = 'sha512-reviewed-test-digest';
-const metadata = { name: 'vugola-mcp', version: '1.4.2', dist: { integrity } };
-const finalTags = { latest: '1.4.2', 'release-20261213': '1.4.2', 'security-20261023': '1.4.0', 'rollback-20261023': '1.3.1' };
+const metadata = { name: 'vugola-mcp', version: '1.4.3', dist: { integrity } };
+const finalTags = { latest: '1.4.3', 'release-20261223': '1.4.3', 'release-20261213': '1.4.2', 'security-20261023': '1.4.0', 'rollback-20261023': '1.3.1' };
 
 function fixture(responses: Array<{ status: number; body?: unknown }>) {
   let time = 0;
@@ -22,16 +22,16 @@ describe('npm registry readback races', () => {
     await expect(waitForReleaseVersion(integrity, options)).resolves.toEqual(metadata);
     expect(options.fetchFn).toHaveBeenCalledTimes(3);
     for (const [url, request] of options.fetchFn.mock.calls) {
-      expect(url).toBe('https://registry.npmjs.org/vugola-mcp/1.4.2');
+      expect(url).toBe('https://registry.npmjs.org/vugola-mcp/1.4.3');
       expect(request).toMatchObject({ redirect: 'error', cache: 'no-store', headers: { 'Cache-Control': 'no-cache, no-store, max-age=0', Pragma: 'no-cache' } });
       expect(request).not.toHaveProperty('method');
     }
   });
 
-  it('waits for all four final tags after stale latest and missing tag reads', async () => {
+  it('waits for all five final tags after stale latest and missing tag reads', async () => {
     const options = fixture([
-      { status: 200, body: { latest: '1.4.0', 'security-20261023': '1.4.0', 'rollback-20261023': '1.3.1' } },
-      { status: 200, body: { latest: '1.4.2', 'security-20261023': '1.4.0', 'rollback-20261023': '1.3.1' } },
+      { status: 200, body: { latest: '1.4.2', 'release-20261213': '1.4.2', 'security-20261023': '1.4.0', 'rollback-20261023': '1.3.1' } },
+      { status: 200, body: { latest: '1.4.3', 'release-20261213': '1.4.2', 'security-20261023': '1.4.0', 'rollback-20261023': '1.3.1' } },
       { status: 200, body: finalTags },
     ]);
     await expect(waitForReleaseTags(options)).resolves.toEqual(finalTags);
@@ -68,11 +68,12 @@ describe('npm registry readback races', () => {
 
   it.each([
     { ...finalTags, latest: '9.9.9' },
-    { ...finalTags, 'release-20261213': '1.4.0' },
+    { ...finalTags, 'release-20261223': '1.4.0' },
+    { ...finalTags, 'release-20261213': '1.4.3' },
     { ...finalTags, 'security-20261023': '1.3.1' },
     { ...finalTags, 'rollback-20261023': '1.4.0' },
-    { ...finalTags, foreign: '1.4.2' },
-    { ...finalTags, 'release-20261213': null },
+    { ...finalTags, foreign: '1.4.3' },
+    { ...finalTags, 'release-20261223': null },
   ])('fails immediately on unexpected tag state %j', async tags => {
     const options = fixture([{ status: 200, body: tags }]);
     await expect(waitForReleaseTags(options)).rejects.toThrow();
@@ -81,7 +82,7 @@ describe('npm registry readback races', () => {
   });
 
   it.each(['version', 'tags'])('stops stale %s reads at its bounded deadline', async kind => {
-    const stale = kind === 'version' ? { status: 404 } : { status: 200, body: { latest: '1.4.0', 'security-20261023': '1.4.0', 'rollback-20261023': '1.3.1' } };
+    const stale = kind === 'version' ? { status: 404 } : { status: 200, body: { latest: '1.4.2', 'release-20261213': '1.4.2', 'security-20261023': '1.4.0', 'rollback-20261023': '1.3.1' } };
     const options = fixture([stale, stale, stale]);
     const result = kind === 'version' ? waitForReleaseVersion(integrity, options) : waitForReleaseTags(options);
     await expect(result).rejects.toThrow('readback deadline');
@@ -91,7 +92,7 @@ describe('npm registry readback races', () => {
 
   it('refuses foreign registry origins before making a request', async () => {
     const fetchFn = vi.fn();
-    await expect(fetchRegistry('https://registry.example.invalid/vugola-mcp/1.4.2', { fetchFn })).rejects.toThrow();
+    await expect(fetchRegistry('https://registry.example.invalid/vugola-mcp/1.4.3', { fetchFn })).rejects.toThrow();
     expect(fetchFn).not.toHaveBeenCalled();
   });
 

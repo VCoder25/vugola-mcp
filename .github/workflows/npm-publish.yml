@@ -60,8 +60,8 @@ jobs:
           import { appendFileSync, readFileSync, writeFileSync } from 'node:fs';
           const [pack] = JSON.parse(readFileSync('release/pack.json', 'utf8'));
           assert.equal(pack.name, 'vugola-mcp');
-          assert.equal(pack.version, '1.4.2');
-          assert.equal(pack.filename, 'vugola-mcp-1.4.2.tgz');
+          assert.equal(pack.version, '1.4.3');
+          assert.equal(pack.filename, 'vugola-mcp-1.4.3.tgz');
           const paths = pack.files.map(file => file.path);
           for (const required of ['package.json', 'README.md', 'LICENSE', 'dist/index.js', 'dist/install-bin.js']) {
             assert.ok(paths.includes(required), `Missing ${required}`);
@@ -125,31 +125,32 @@ jobs:
           const release = JSON.parse(readFileSync('release/release.json', 'utf8'));
           assert.equal(release.sha, process.env.REVIEWED_SHA);
           assert.equal(release.integrity, process.env.EXPECTED_INTEGRITY);
-          const integrity = 'sha512-' + createHash('sha512').update(readFileSync('release/vugola-mcp-1.4.2.tgz')).digest('base64');
+          const integrity = 'sha512-' + createHash('sha512').update(readFileSync('release/vugola-mcp-1.4.3.tgz')).digest('base64');
           assert.equal(integrity, process.env.EXPECTED_INTEGRITY);
-          const existing = await fetchRegistry('https://registry.npmjs.org/vugola-mcp/1.4.2');
+          const existing = await fetchRegistry('https://registry.npmjs.org/vugola-mcp/1.4.3');
           assert.ok(existing.status === 200 || existing.status === 404, `Unexpected version status ${existing.status}`);
           const published = existing.status === 200;
           if (published) {
             const metadata = await existing.json();
             assert.equal(metadata.name, 'vugola-mcp');
-            assert.equal(metadata.version, '1.4.2');
+            assert.equal(metadata.version, '1.4.3');
             assert.equal(metadata.dist.integrity, process.env.EXPECTED_INTEGRITY);
           }
           const response = await fetchRegistry('https://registry.npmjs.org/-/package/vugola-mcp/dist-tags');
           assert.ok(response.ok, `Registry status ${response.status}`);
           const tags = await response.json();
           assertReleaseTags(tags);
-          assert.ok(tags.latest === '1.4.0' || (published && tags.latest === '1.4.2'), 'Unexpected latest version');
+          assert.ok(tags.latest === '1.4.2' || (published && tags.latest === '1.4.3'), 'Unexpected latest version');
           assert.equal(tags['rollback-20261023'], '1.3.1');
           assert.equal(tags['security-20261023'], '1.4.0');
-          assert.ok(!tags['release-20261213'] || (published && tags['release-20261213'] === '1.4.2'), 'Unexpected candidate tag');
+          assert.equal(tags['release-20261213'], '1.4.2');
+          assert.ok(!tags['release-20261223'] || (published && tags['release-20261223'] === '1.4.3'), 'Unexpected candidate tag');
           writeFileSync('release/before-tags.json', JSON.stringify(tags, null, 2) + '\n');
           appendFileSync(process.env.GITHUB_OUTPUT, `published=${published}\n`);
           JS
       - name: Publish the checked tarball with provenance, without moving latest
         if: steps.publication.outputs.published == 'false'
-        run: npm publish ./release/vugola-mcp-1.4.2.tgz --ignore-scripts --provenance --access public --tag release-20261213
+        run: npm publish ./release/vugola-mcp-1.4.3.tgz --ignore-scripts --provenance --access public --tag release-20261223
       - name: Verify public bytes and authenticated source provenance before promotion
         shell: bash
         run: |
@@ -169,10 +170,10 @@ jobs:
           };
           const metadata = await waitForReleaseVersion(process.env.EXPECTED_INTEGRITY);
           assert.equal(metadata.name, 'vugola-mcp');
-          assert.equal(metadata.version, '1.4.2');
+          assert.equal(metadata.version, '1.4.3');
           assert.equal(metadata.dist.integrity, process.env.EXPECTED_INTEGRITY);
           const publicBytes = Buffer.from(await (await get(metadata.dist.tarball)).arrayBuffer());
-          assert.deepEqual(publicBytes, readFileSync('release/vugola-mcp-1.4.2.tgz'));
+          assert.deepEqual(publicBytes, readFileSync('release/vugola-mcp-1.4.3.tgz'));
           const attestations = await (await get(metadata.dist.attestations.url)).json();
           const attestation = attestations.attestations.find(item => item.predicateType === 'https://slsa.dev/provenance/v1');
           assert.ok(attestation, 'Missing SLSA provenance');
@@ -192,9 +193,10 @@ jobs:
           assert.ok(statement.subject.some(subject => subject.digest.sha512 === createHash('sha512').update(publicBytes).digest('hex')));
           const tags = await (await get('https://registry.npmjs.org/-/package/vugola-mcp/dist-tags')).json();
           assertReleaseTags(tags);
-          assert.ok(['1.4.0', '1.4.2'].includes(tags.latest), 'Unexpected latest version');
-          assert.ok(!tags['release-20261213'] || tags['release-20261213'] === '1.4.2');
+          assert.ok(['1.4.2', '1.4.3'].includes(tags.latest), 'Unexpected latest version');
+          assert.ok(!tags['release-20261223'] || tags['release-20261223'] === '1.4.3');
           assert.ok(!tags['security-20261023'] || tags['security-20261023'] === '1.4.0');
+          assert.ok(!tags['release-20261213'] || tags['release-20261213'] === '1.4.2');
           assert.ok(!tags['rollback-20261023'] || tags['rollback-20261023'] === '1.3.1');
           writeFileSync('release/published-metadata.json', JSON.stringify(metadata, null, 2) + '\n');
           writeFileSync('release/published-attestations.json', JSON.stringify(attestations, null, 2) + '\n');
@@ -206,7 +208,7 @@ jobs:
           verification_dir="$RUNNER_TEMP/npm-signature-verification"
           mkdir "$verification_dir"
           printf '{"private":true}\n' > "$verification_dir/package.json"
-          npm install --prefix "$verification_dir" --ignore-scripts --no-audit --no-fund --save-exact vugola-mcp@1.4.2
+          npm install --prefix "$verification_dir" --ignore-scripts --no-audit --no-fund --save-exact vugola-mcp@1.4.3
           npm audit signatures --prefix "$verification_dir" | tee release/signature-verification.txt
       - name: Promote the verified release
         shell: bash
@@ -218,15 +220,16 @@ jobs:
           import { readReleaseTags } from './release/npm-registry-readback.mjs';
           const tags = await readReleaseTags();
           writeFileSync('release/promotion-tags.json', JSON.stringify(tags, null, 2) + '\n');
-          assert.ok(['1.4.0', '1.4.2'].includes(tags.latest), 'Unexpected latest version');
-          assert.ok(!tags['release-20261213'] || tags['release-20261213'] === '1.4.2');
+          assert.ok(['1.4.2', '1.4.3'].includes(tags.latest), 'Unexpected latest version');
+          assert.ok(!tags['release-20261223'] || tags['release-20261223'] === '1.4.3');
           assert.equal(tags['security-20261023'], '1.4.0');
+          assert.equal(tags['release-20261213'], '1.4.2');
           assert.equal(tags['rollback-20261023'], '1.3.1');
-          writeFileSync('release/promote-latest', String(tags.latest === '1.4.0'));
+          writeFileSync('release/promote-latest', String(tags.latest === '1.4.2'));
           JS
-          npm dist-tag add vugola-mcp@1.4.2 release-20261213
+          npm dist-tag add vugola-mcp@1.4.3 release-20261223
           if test "$(cat release/promote-latest)" = true; then
-            npm dist-tag add vugola-mcp@1.4.2 latest
+            npm dist-tag add vugola-mcp@1.4.3 latest
           fi
           node --input-type=module <<'JS'
           import assert from 'node:assert/strict';
@@ -234,11 +237,12 @@ jobs:
           import { waitForReleaseTags } from './release/npm-registry-readback.mjs';
           const tags = await waitForReleaseTags();
           writeFileSync('release/after-tags.json', JSON.stringify(tags, null, 2) + '\n');
-          assert.equal(tags.latest, '1.4.2');
-          assert.equal(tags['release-20261213'], '1.4.2');
+          assert.equal(tags.latest, '1.4.3');
+          assert.equal(tags['release-20261223'], '1.4.3');
           assert.equal(tags['security-20261023'], '1.4.0');
+          assert.equal(tags['release-20261213'], '1.4.2');
           assert.equal(tags['rollback-20261023'], '1.3.1');
-          appendFileSync(process.env.GITHUB_STEP_SUMMARY, `Published vugola-mcp@1.4.2 from ${process.env.REVIEWED_SHA}; tarball and provenance matched before latest promotion.\n\nPrevious latest: 1.4.0 (tag security-20261023). Rollback label rollback-20261023 points to 1.3.1 (lacks 1.4.0 security fixes; do not restore).\n`);
+          appendFileSync(process.env.GITHUB_STEP_SUMMARY, `Published vugola-mcp@1.4.3 from ${process.env.REVIEWED_SHA}; tarball and provenance matched before latest promotion.\n\nPrevious latest: 1.4.2 (tag release-20261213). Rollback label rollback-20261023 points to 1.3.1 (lacks 1.4.0 security fixes; do not restore).\n`);
           JS
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
