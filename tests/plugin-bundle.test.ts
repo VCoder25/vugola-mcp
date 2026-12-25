@@ -168,4 +168,24 @@ describe('OpenAI and Claude plugin bundles', () => {
       'Before calling `schedule_post`, show the final preview and confirm the platform, final caption and title, selected authorized media, and exact date, time, and timezone with the user.',
     );
   });
+
+  it('describes in the directory plugin the tools its connections get, and no others', () => {
+    const skill = readFileSync(resolve(root, 'plugins/vugola/skills/vugola/SKILL.md'), 'utf8');
+    const readme = readFileSync(resolve(root, 'plugins/vugola/README.md'), 'utf8');
+    const tools = [
+      'clip_video', 'caption_video', 'get_clip_status', 'download_clip', 'get_usage',
+      'schedule_post', 'list_scheduled_posts', 'cancel_scheduled_post',
+      'list_automation_destinations', 'resolve_automation_channel', 'create_automation', 'list_automations',
+      'get_automation', 'update_automation', 'pause_automation', 'resume_automation', 'delete_automation',
+      'list_clipping_projects', 'upload_video', 'finish_video_upload', 'open_video_upload',
+      'get_clip_edit', 'edit_clip', 'export_clip_edit', 'get_analytics',
+      'list_calendar', 'schedule_posts', 'update_scheduled_post', 'retry_post',
+    ];
+    const named = new Set([...skill.matchAll(/`([a-z]+(?:_[a-z]+)+)`/g)].map(([, name]) => name));
+    const words = ['upload_id', 'clip_id', 'include_words'];
+
+    expect([...named].filter((name) => !words.includes(name)).sort()).toEqual([...tools].sort());
+    // Claude's directory doesn't list software that makes media with AI, and these connections can't do it.
+    for (const text of [skill, readme]) expect(text).not.toMatch(/AI Edit|dead space|generate_(?:image|video)|make_film/i);
+  });
 });
