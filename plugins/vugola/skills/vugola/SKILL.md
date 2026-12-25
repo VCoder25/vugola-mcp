@@ -13,17 +13,15 @@ The connector uses OAuth. The user signs in at Vugola and clicks Allow. No API k
 
 Connecting is free. Using the tools needs an active paid Vugola plan. Posting needs Starter or higher, and channel automations need the workspace owner to be on Creator, Pro or Ultra. Clipping and captioning spend that user's coins. An AI credit in a tool's answer is the same as a coin.
 
-If a tool says the user needs a plan, send them to https://www.vugola.com/dashboard/subscription.
-
-If a tool says they are out of coins or credits, send them to https://www.vugola.com/pricing.
+If a tool says the user needs a plan or is out of coins or credits, pass on the page it names. They can also open Subscription in their Vugola dashboard.
 
 ## Which tool to use
 
 Clips and captions:
 
 - A public video link: `clip_video` for short clips, or `caption_video` to burn captions onto the whole video.
-- A file on the user's device: `upload_video` when you can run shell commands, otherwise `open_video_upload`. After `upload_video`, send the file and call `finish_video_upload`. Then pass the `upload_id` to `clip_video` or `caption_video` in place of a link.
-- Progress and downloads: `get_clip_status`, then `download_clip` for fresh links.
+- A file on the user's device: `upload_video` when you have a terminal, otherwise `open_video_upload`. After `upload_video`, send the file and call `finish_video_upload`. Then pass the `upload_id` to `clip_video` or `caption_video` in place of a link.
+- Progress: `get_clip_status`. Finished files: `download_clip`.
 - Clips made earlier, here or on the website: `list_clipping_projects`.
 - Plan and coins: `get_usage`.
 
