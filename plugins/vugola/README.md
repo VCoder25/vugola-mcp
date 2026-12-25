@@ -1,11 +1,12 @@
 # Vugola for Claude
 
-Vugola cuts long videos into short clips with captions, then posts them when and where you say. Give Claude a YouTube link or a file from your computer. Vugola finds the strongest moments and hands you finished clips. Fix one by asking, pick a time, and it goes out on TikTok, Instagram Reels, YouTube Shorts or your other connected accounts.
+Vugola is your AI-native creator studio. This plugin brings it into Claude: browse the images and videos in your Vugola account, turn long videos into short clips with captions, and post them when and where you say.
 
-Vugola is an AI creator studio for people who post video. This plugin works with videos you already have: every clip is cut from the video you give it.
+Give Claude a YouTube link or a file from your computer. Vugola finds the strongest moments and hands you finished clips. Fix one by asking, pick a time, and it goes out on TikTok, Instagram Reels, YouTube Shorts or your other connected accounts.
 
 ## What you can do
 
+- **Browse your images and videos.** See what you made on Vugola, open any of it and save the file. You can also look through Vugola's image and video models and what each one costs. The plugin only shows these. New ones are made on the Vugola website.
 - **Clip a long video.** Add a link or a file from your computer. Vugola finds the strongest moments and cuts them into short clips. Choose vertical, square or wide, and pick a caption style or no captions. It works with 5 minutes to 3 hours of video at a time.
 - **Add captions to a whole video.** Up to 20 minutes long, without cutting it.
 - **Fix a clip by asking.** Correct a caption word, change the caption style, trim the start or end, move the crop, rewrite the opening hook text, or switch between 9:16, 1:1 and 16:9. The original clip and earlier versions are kept.
@@ -16,6 +17,8 @@ Vugola is an AI creator studio for people who post video. This plugin works with
 
 ## Try asking
 
+- "Show me the videos I made on Vugola this week."
+- "Which video models does Vugola have, and what do they cost?"
 - "Turn this interview into vertical clips with captions, then schedule one a day to TikTok." Add the link.
 - "Clip the podcast episode on my desktop for YouTube Shorts."
 - "Fix the misspelled name in the captions of my last clip and make it square."

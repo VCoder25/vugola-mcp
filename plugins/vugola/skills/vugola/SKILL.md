@@ -1,6 +1,6 @@
 ---
 name: vugola
-description: Clip long videos from a link or a local file, add captions, change finished clips, schedule social posts, check how posts did, and manage channel automations with the user's Vugola account.
+description: Browse the images and videos in the user's Vugola account, clip long videos from a link or a local file, add captions, change finished clips, schedule social posts, check how posts did, and manage channel automations.
 ---
 
 # Vugola
@@ -32,6 +32,12 @@ Changing a finished clip (caption words, caption style, trim, shape, crop positi
 3. `export_clip_edit`, then check `get_clip_edit` until the new version is ready.
 
 The original clip and earlier versions stay available.
+
+Images and videos the user made on Vugola:
+
+- Find them, newest first: `list_generations`. Open one, or up to eight at once, and get its links: `get_generation`. The links work for ten minutes. Call it again for new ones.
+- Vugola's image and video models, with prices in coins: `list_generation_models`.
+- These tools only look. If the user wants a new image or video, tell them those are made on the Vugola website.
 
 Posting:
 
