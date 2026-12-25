@@ -103,7 +103,7 @@ These tools run on the signed-in user's workspace. They are not an admin view.
 
 **Caption styles:** `none` (clip only), `highlighted`, `scale`, `minimalist`, `box`, `staticbox`, `glow`, `hormozi`, `vlog`, `classic`
 
-**Schedule live now:** TikTok, YouTube, X, LinkedIn, Bluesky. Instagram, Facebook, and Threads are temporarily unavailable.
+**Schedule live now:** TikTok, Instagram, YouTube, Facebook, X and LinkedIn.
 
 ---
 

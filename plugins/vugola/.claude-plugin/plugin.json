@@ -1,8 +1,8 @@
 {
   "name": "vugola",
   "displayName": "Vugola",
-  "version": "1.5.0",
-  "description": "Edit videos with AI",
+  "version": "1.6.0",
+  "description": "Cut long videos into captioned clips and post them to TikTok, Reels and YouTube Shorts. Fix a clip by asking, then see which posts got the most views.",
   "author": {
     "name": "Vugola LLC",
     "email": "support@vugola.com",
@@ -18,11 +18,18 @@
   "keywords": [
     "vugola",
     "video",
+    "clips",
     "clipping",
     "captions",
     "shorts",
+    "youtube-shorts",
+    "youtube",
+    "tiktok",
+    "reels",
+    "podcast-clips",
     "social-media",
     "scheduling",
-    "analytics"
+    "analytics",
+    "creators"
   ]
 }
