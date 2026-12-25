@@ -11,7 +11,7 @@ Use the Vugola MCP tools for the signed-in user's own account. This is the publi
 
 The connector uses OAuth. The user signs in at Vugola and clicks Allow. No API key is needed.
 
-Connecting is free. Clipping and captioning need an eligible Vugola plan and spend that user's coins. An AI credit in a tool's answer is the same as a coin. Channel automations need a workspace owner on an eligible plan. Each tool's description states its current requirements.
+Connecting is free. Using the tools needs an active paid Vugola plan. Posting needs Starter or higher, and channel automations need the workspace owner to be on Creator, Pro or Ultra. Clipping and captioning spend that user's coins. An AI credit in a tool's answer is the same as a coin.
 
 If a tool says the user needs a plan, send them to https://www.vugola.com/dashboard/subscription.
 
