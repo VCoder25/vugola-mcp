@@ -130,12 +130,25 @@ describe('OpenAI and Claude plugin bundles', () => {
   });
 
   it('uses the furry Vugo from the website and iPhone app in both the directory plugin and shared assets', () => {
-    const logo = readFileSync(resolve(root, 'assets/logo.png'));
+    const sha256 = (path: string) =>
+      createHash('sha256')
+        .update(readFileSync(resolve(root, path)))
+        .digest('hex');
 
-    expect(readFileSync(resolve(root, 'plugins/vugola/.claude-plugin/icon.png')).equals(logo)).toBe(true);
-    expect(createHash('sha256').update(logo).digest('hex')).toBe(
-      '09b620bebb886e6d789188caa3d1c5df2706f1fc84485a036a8a3455d68d894e',
+    expect(sha256('assets/logo.png')).toBe('09b620bebb886e6d789188caa3d1c5df2706f1fc84485a036a8a3455d68d894e');
+    // The same picture at 400 x 400, for the listing.
+    expect(sha256('plugins/vugola/.claude-plugin/icon.png')).toBe(
+      'c6efbc5d98d86e17b9430ce00874f0f9495effc165b973e603fe4688dadfeb34',
     );
+  });
+
+  it('keeps the listing icon small', () => {
+    // Claude's directory scans every file as text. The 1.6 MB icon in 769bfef held enough random
+    // bytes that some read as a shell command, and the version was refused.
+    const icon = readFileSync(resolve(root, 'plugins/vugola/.claude-plugin/icon.png'));
+
+    expect(icon.length).toBeLessThan(100_000);
+    expect(icon.toString('latin1')).not.toMatch(/curl|wget|npx|uvx|bash|sh\s*\||\|\s*sh|eval|iex|iwr/i);
   });
 
   it('documents every hosted Vugola tool for Claude', () => {

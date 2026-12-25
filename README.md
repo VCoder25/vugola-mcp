@@ -52,7 +52,7 @@ claude --plugin-dir .
 
 The package is intended for Claude's Plugin Directory, the same discovery surface used by plugins such as Postiz. It adds the Vugola workflow skill and Vugola's authenticated tools in Cowork and Claude Code.
 
-Submit the `plugins/vugola` folder to the Claude directory. Use `plugins/vugola/.claude-plugin/icon.png` for the listing. It contains the same 1024×1024 penguin favicon as `assets/logo.png`.
+Submit the `plugins/vugola` folder to the Claude directory. Use `plugins/vugola/.claude-plugin/icon.png` for the listing. It is the same Vugo as `assets/logo.png`, saved at 400×400. Keep it under 100 KB: the directory reads every file as text, and random bytes in a large picture can look like a command.
 
 ---
 
