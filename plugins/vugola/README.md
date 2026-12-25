@@ -1,24 +1,30 @@
 # Vugola for Claude
 
-Vugola turns long videos into short, captioned clips for social media, right from Claude. Give it a link or a file. It finds the strongest moments, adds captions and gives you finished clips. You can then fix a clip, post it to your accounts and see how it did.
+Vugola is your AI-native creator studio. This plugin brings it into Claude: browse the images and videos in your Vugola account, turn long videos into short clips with captions, and post them when and where you say.
+
+Give Claude a YouTube link or a file from your computer. Vugola finds the strongest moments and hands you finished clips. Fix one by asking, pick a time, and it goes out on TikTok, Instagram Reels, YouTube Shorts or your other connected accounts.
 
 ## What you can do
 
-- **Clip a long video** from a public link or from a file on your computer.
-- **Add captions** to a video of up to 20 minutes without cutting it.
-- **Change a finished clip.** Fix a caption word, switch the caption style, trim the start or end, move the crop, or change the shape to 9:16, 1:1 or 16:9. The original clip and earlier versions are kept.
-- **Find your clips** from earlier projects and save the finished files.
-- **Schedule posts** to one or several connected accounts, move or cancel them, and retry one that failed.
-- **See how your posts did** on TikTok, YouTube, Instagram and Facebook, compared with the period before.
-- **Automate a channel.** Vugola watches a YouTube channel, clips new uploads and schedules the clips.
+- **Browse your images and videos.** See what you made on Vugola, open any of it and save the file. You can also look through Vugola's image and video models and what each one costs. The plugin only shows these. New ones are made on the Vugola website.
+- **Clip a long video.** Add a link or a file from your computer. Vugola finds the strongest moments and cuts them into short clips. Choose vertical, square or wide, and pick a caption style or no captions. It works with 5 minutes to 3 hours of video at a time.
+- **Add captions to a whole video.** Up to 20 minutes long, without cutting it.
+- **Fix a clip by asking.** Correct a caption word, change the caption style, trim the start or end, move the crop, rewrite the opening hook text, or switch between 9:16, 1:1 and 16:9. The original clip and earlier versions are kept.
+- **Schedule your posts.** Post to one or several of your connected accounts at once. Claude shows you the final post and asks before it schedules. You can move or cancel a post, or retry one that failed.
+- **See what worked.** Check views, likes, comments and shares on TikTok, YouTube, Instagram and Facebook, compared with the period before.
+- **Automate a YouTube channel.** Vugola watches a channel, clips new uploads that are 5 to 90 minutes long and schedules the clips to the accounts and times you choose.
+- **Find your old clips.** Open clips from earlier projects and save the finished files.
 
 ## Try asking
 
-- "Turn this interview into vertical clips with captions." Add the link.
-- "Clip the podcast episode on my desktop."
+- "Show me the videos I made on Vugola this week."
+- "Which video models does Vugola have, and what do they cost?"
+- "Turn this interview into vertical clips with captions, then schedule one a day to TikTok." Add the link.
+- "Clip the podcast episode on my desktop for YouTube Shorts."
 - "Fix the misspelled name in the captions of my last clip and make it square."
-- "Schedule this clip to TikTok and YouTube tomorrow at 6 pm."
-- "How did my posts do in the last 30 days compared with the 30 before?"
+- "Post this clip to TikTok, Instagram and YouTube tomorrow at 6 pm."
+- "Which of my posts from the last 30 days got the most views?"
+- "Watch my YouTube channel and turn new uploads into clips."
 
 ## Connect
 

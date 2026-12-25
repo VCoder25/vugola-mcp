@@ -129,12 +129,12 @@ describe('OpenAI and Claude plugin bundles', () => {
     });
   });
 
-  it('uses the Vugola penguin favicon in both the directory plugin and shared assets', () => {
+  it('uses the furry Vugo from the website and iPhone app in both the directory plugin and shared assets', () => {
     const logo = readFileSync(resolve(root, 'assets/logo.png'));
 
     expect(readFileSync(resolve(root, 'plugins/vugola/.claude-plugin/icon.png')).equals(logo)).toBe(true);
     expect(createHash('sha256').update(logo).digest('hex')).toBe(
-      'ec2b3c891555fa106b700e06bcb39a96cd0db8facb957e6313401dbd1a63b18d',
+      '09b620bebb886e6d789188caa3d1c5df2706f1fc84485a036a8a3455d68d894e',
     );
   });
 
@@ -180,12 +180,16 @@ describe('OpenAI and Claude plugin bundles', () => {
       'list_clipping_projects', 'upload_video', 'finish_video_upload', 'open_video_upload',
       'get_clip_edit', 'edit_clip', 'export_clip_edit', 'get_analytics',
       'list_calendar', 'schedule_posts', 'update_scheduled_post', 'retry_post',
+      'list_generations', 'get_generation', 'list_generation_models',
     ];
     const named = new Set([...skill.matchAll(/`([a-z]+(?:_[a-z]+)+)`/g)].map(([, name]) => name));
     const words = ['upload_id', 'clip_id', 'include_words'];
 
     expect([...named].filter((name) => !words.includes(name)).sort()).toEqual([...tools].sort());
-    // Claude's directory doesn't list software that makes media with AI, and these connections can't do it.
+    // Claude's directory doesn't list software that makes media with AI, and these connections can't do it. They can look at
+    // what the user made on the website, so both files say that is all.
+    expect(skill).toContain('These tools only look.');
+    expect(readme).toContain('The plugin only shows these.');
     for (const text of [skill, readme]) expect(text).not.toMatch(/AI Edit|dead space|generate_(?:image|video)|make_film/i);
     // The directory refuses any text change while these files hold web addresses or commands. The links are in plugin.json.
     for (const text of [skill, readme]) expect(text).not.toMatch(/https?:|www\.|\.com\b|\]\(|```|\b(?:curl|wget|npm|npx|download|install)\b/i);

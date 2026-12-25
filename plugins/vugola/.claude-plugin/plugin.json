@@ -1,8 +1,8 @@
 {
   "name": "vugola",
   "displayName": "Vugola",
-  "version": "1.5.0",
-  "description": "Edit videos with AI",
+  "version": "1.6.0",
+  "description": "Your AI-native creator studio in Claude. Browse your Vugola images and videos, cut long videos into captioned clips, and post them to TikTok, Reels and YouTube Shorts.",
   "author": {
     "name": "Vugola LLC",
     "email": "support@vugola.com",
@@ -17,12 +17,21 @@
   "documentationUrl": "https://www.vugola.com/mcp",
   "keywords": [
     "vugola",
+    "creator-studio",
     "video",
+    "images",
+    "clips",
     "clipping",
     "captions",
     "shorts",
+    "youtube-shorts",
+    "youtube",
+    "tiktok",
+    "reels",
+    "podcast-clips",
     "social-media",
     "scheduling",
-    "analytics"
+    "analytics",
+    "creators"
   ]
 }
