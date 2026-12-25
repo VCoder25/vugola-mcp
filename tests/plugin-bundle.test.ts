@@ -187,5 +187,7 @@ describe('OpenAI and Claude plugin bundles', () => {
     expect([...named].filter((name) => !words.includes(name)).sort()).toEqual([...tools].sort());
     // Claude's directory doesn't list software that makes media with AI, and these connections can't do it.
     for (const text of [skill, readme]) expect(text).not.toMatch(/AI Edit|dead space|generate_(?:image|video)|make_film/i);
+    // The directory refuses any text change while these files hold web addresses or commands. The links are in plugin.json.
+    for (const text of [skill, readme]) expect(text).not.toMatch(/https?:|www\.|\.com\b|\]\(|```|\b(?:curl|wget|npm|npx|download|install)\b/i);
   });
 });
