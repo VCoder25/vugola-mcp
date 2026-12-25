@@ -189,7 +189,7 @@ describe('OpenAI and Claude plugin bundles', () => {
     // Claude's directory doesn't list software that makes media with AI, and these connections can't do it. They can look at
     // what the user made on the website, so both files say that is all.
     expect(skill).toContain('These tools only look.');
-    expect(readme).toContain('The plugin only shows these.');
+    expect(readme).toContain('The plugin only looks. It makes no images or video.');
     for (const text of [skill, readme]) expect(text).not.toMatch(/AI Edit|dead space|generate_(?:image|video)|make_film/i);
     // The directory refuses any text change while these files hold web addresses or commands. The links are in plugin.json.
     for (const text of [skill, readme]) expect(text).not.toMatch(/https?:|www\.|\.com\b|\]\(|```|\b(?:curl|wget|npm|npx|download|install)\b/i);
