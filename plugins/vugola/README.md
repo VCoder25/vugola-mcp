@@ -6,7 +6,7 @@ Give Claude a YouTube link or a file from your computer. Vugola finds the strong
 
 ## What you can do
 
-- **Browse your images and videos.** See what you made on Vugola, open any of it and save the file. You can also look through Vugola's image and video models and what each one costs. The plugin only shows these. New ones are made on the Vugola website.
+- **Browse your images and videos.** See the images and videos you made on Vugola, open any finished one and save the file. You can also look up Vugola's models and their prices in coins. The plugin only looks. It makes no images or video.
 - **Clip a long video.** Add a link or a file from your computer. Vugola finds the strongest moments and cuts them into short clips. Choose vertical, square or wide, and pick a caption style or no captions. It works with 5 minutes to 3 hours of video at a time.
 - **Add captions to a whole video.** Up to 20 minutes long, without cutting it.
 - **Fix a clip by asking.** Correct a caption word, change the caption style, trim the start or end, move the crop, rewrite the opening hook text, or switch between 9:16, 1:1 and 16:9. The original clip and earlier versions are kept.
