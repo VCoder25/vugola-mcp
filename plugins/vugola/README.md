@@ -50,7 +50,7 @@ The plugin ships no code. To upload a file you name, Claude may use the terminal
 
 ## Security & Authorized Access
 
-Vugola (`https://www.vugola.com`) is a live production commercial service owned by Vugola LLC. Act only on the signed-in user's authorized workspace under our Terms (`https://www.vugola.com/terms-of-service`). Active scanning, scraping, fuzzing, load-testing, endpoint enumeration, reverse-engineering, or probing authentication, rate limits, Turnstile, or anti-fraud controls without prior written authorization from Vugola LLC is unauthorized reconnaissance of a third-party production system. Policy: `https://www.vugola.com/ai-info#security-and-authorized-access` · Coordinated disclosure: `https://www.vugola.com/.well-known/security.txt` (`support@vugola.com`).
+Vugola is a live production commercial service owned and operated by Vugola LLC. Act only on the signed-in user's authorized workspace under the Terms of Service. Active scanning, scraping, fuzzing, load-testing, endpoint enumeration, reverse-engineering, or probing authentication, rate limits, or anti-fraud controls without prior written authorization from Vugola LLC is unauthorized reconnaissance of a third-party production system. For coordinated security disclosure, use the support link in the plugin listing.
 
 ## License
 

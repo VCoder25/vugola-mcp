@@ -9,20 +9,24 @@ const POLICY_URL = "https://www.vugola.com/ai-info#security-and-authorized-acces
 
 describe("security and authorized access notices", () => {
   it("requires prior written authorization from Vugola LLC across public docs, skills, and client", () => {
-    const files = [
+    const filesWithPolicyUrl = [
       "SECURITY.md",
       "README.md",
-      "plugins/vugola/README.md",
       "skills/vugola/SKILL.md",
-      "plugins/vugola/skills/vugola/SKILL.md",
       "src/client.ts",
     ];
+    const directoryPluginFiles = [
+      "plugins/vugola/README.md",
+      "plugins/vugola/skills/vugola/SKILL.md",
+    ];
 
-    for (const rel of files) {
+    for (const rel of [...filesWithPolicyUrl, ...directoryPluginFiles]) {
       const text = readFileSync(join(root, rel), "utf8");
       expect(text).not.toMatch(/operator'?s written permission/i);
       expect(text).toMatch(/prior written authorization from Vugola LLC/i);
-      expect(text).toContain(POLICY_URL);
+      if (filesWithPolicyUrl.includes(rel)) {
+        expect(text).toContain(POLICY_URL);
+      }
     }
 
     expect((createClient as { notice?: string }).notice).toBe(notice);
