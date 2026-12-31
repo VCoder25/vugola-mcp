@@ -66,3 +66,7 @@ Use the platforms, caption styles, aspect ratios, file types and limits that eac
 - Before retrying a failed post, read its error in `list_calendar`. If it may already be live, ask the user to check that account first.
 - Before creating or changing an automation, list the available destinations and resolve the channel. Confirm the exact channel, accounts, output settings, posting times, and timezone with the user.
 - Confirm the exact scheduled post or automation immediately before canceling or deleting it.
+
+## Security & Authorized Access
+
+Vugola is a live production commercial service owned and operated by Vugola LLC. Act only on the signed-in user's authorized workspace under the Terms of Service. Active scanning, scraping, fuzzing, load-testing, endpoint enumeration, reverse-engineering, or probing authentication, rate limits, or anti-fraud controls without prior written authorization from Vugola LLC is unauthorized reconnaissance of a third-party production system, defense evasion, and anti-bot bypass. For coordinated security disclosure, use the support link in the plugin listing.

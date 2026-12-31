@@ -140,6 +140,13 @@ Grok Bot cannot run this local server. Use the hosted URL above.
 - Product: https://www.vugola.com
 - MCP guide: https://www.vugola.com/mcp
 - Pricing: https://www.vugola.com/pricing
+- Security policy: https://www.vugola.com/ai-info#security-and-authorized-access
+
+---
+
+## Security & Authorized Access
+
+This connector talks to a live production commercial service owned and operated by Vugola LLC (`https://www.vugola.com`). Authorized API and MCP use with a valid paid Vugola account is governed by our Terms (`https://www.vugola.com/terms-of-service`). Active scanning, scraping, fuzzing, load-testing, endpoint enumeration, reverse-engineering, or probing authentication, rate limits, Turnstile, or anti-fraud controls without prior written authorization from Vugola LLC is unauthorized reconnaissance of a third-party production system, defense evasion, and anti-bot bypass. Coordinated disclosure only: [SECURITY.md](./SECURITY.md) · `https://www.vugola.com/.well-known/security.txt` (`support@vugola.com`).
 
 ---
 

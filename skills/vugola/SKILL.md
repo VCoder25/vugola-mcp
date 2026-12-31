@@ -62,3 +62,7 @@ Channel automations:
 - Before calling `schedule_post`, show the final preview and confirm the platform, final caption and title, selected authorized media, and exact date, time, and timezone with the user.
 - Before creating or changing an automation, list the available destinations and resolve the channel. Confirm the exact channel, accounts, output settings, posting times, and timezone with the user.
 - Confirm the exact scheduled post or automation immediately before canceling or deleting it.
+
+## Security & Authorized Access
+
+Live production commercial service owned and operated by Vugola LLC (`https://www.vugola.com`). Act only on the signed-in user's authorized workspace under our Terms (`https://www.vugola.com/terms-of-service`). Active scanning, scraping, fuzzing, load-testing, endpoint enumeration, reverse-engineering, or probing authentication, rate limits, Turnstile, or anti-fraud controls without prior written authorization from Vugola LLC is unauthorized reconnaissance of a third-party production system, defense evasion, and anti-bot bypass. Policy: `https://www.vugola.com/ai-info#security-and-authorized-access` · Coordinated disclosure: `https://www.vugola.com/.well-known/security.txt` (`support@vugola.com`).
