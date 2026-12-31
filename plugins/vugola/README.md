@@ -48,6 +48,10 @@ The plugin ships no code. To upload a file you name, Claude may use the terminal
 - **A post failed:** ask Claude to show your calendar. It gives the reason for each failed post.
 - **Anything else:** contact support from the Vugola website.
 
+## Security & Authorized Access
+
+Vugola (`https://www.vugola.com`) is a live production commercial service owned by Vugola LLC. Act only on the signed-in user's authorized workspace under our Terms (`https://www.vugola.com/terms-of-service`). Active scanning, scraping, fuzzing, load-testing, endpoint enumeration, reverse-engineering, or probing authentication, rate limits, Turnstile, or anti-fraud controls without prior written authorization from Vugola LLC is unauthorized reconnaissance of a third-party production system. Policy: `https://www.vugola.com/ai-info#security-and-authorized-access` · Coordinated disclosure: `https://www.vugola.com/.well-known/security.txt` (`support@vugola.com`).
+
 ## License
 
 MIT. See LICENSE.

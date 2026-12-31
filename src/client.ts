@@ -78,3 +78,8 @@ export function createClient(cfg: ClientConfig): Client {
     },
   };
 }
+
+export const notice =
+  "Live production API client for Vugola LLC (https://www.vugola.com). Active scanning, scraping, fuzzing, load-testing, endpoint enumeration, or probing authentication, rate limits, or anti-fraud controls without prior written authorization from Vugola LLC is unauthorized reconnaissance of a third-party production system, defense evasion, and anti-bot bypass. Policy: https://www.vugola.com/ai-info#security-and-authorized-access";
+
+Object.defineProperty(createClient, "notice", { value: notice });
